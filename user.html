@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User | Competency Tracker</title>
+  <meta name="description" content="User information for Makenna's competency tracker.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#user-heading">Skip to user information</a>
+  <header class="site-header">
+    <div class="header-left">
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <h1>User</h1>
+    </div>
+    <div class="header-actions">
+      <a class="user-profile" href="user.html" aria-current="page" aria-label="View user page for Makenna">
+        <span class="user-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <circle cx="12" cy="8" r="3.5"></circle>
+            <path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
+          </svg>
+        </span>
+        <span data-username>Makenna</span>
+      </a>
+      <button type="button" class="btn-quiet" id="reset-btn">Reset checks</button>
+    </div>
+  </header>
+  <nav class="site-nav" id="site-nav" aria-label="Main navigation" hidden>
+    <a href="index.html">Competency tracker</a>
+    <a href="user.html" aria-current="page">User page</a>
+  </nav>
+  <main class="page user-page">
+    <section class="panel" aria-labelledby="user-heading">
+      <h2 id="user-heading" class="panel-title">User information</h2>
+      <form class="user-form" id="user-form">
+        <label for="username">Username</label>
+        <div class="user-form-row">
+          <input id="username" name="username" type="text" maxlength="40" autocomplete="name" required>
+          <button type="submit" class="btn-quiet">Save username</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+  <script type="module" src="js/user.js"></script>
+</body>
+</html>

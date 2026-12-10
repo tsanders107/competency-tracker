@@ -1,0 +1,502 @@
+/* COMPONENTS: panels, donut, progress bars, cards, checklist rows, buttons. */
+
+/* ---------- Panel ---------- */
+.panel {
+  background: var(--surface);
+  border-radius: var(--radius-l);
+  padding: var(--space-5);
+  box-shadow: 0 1px 2px rgb(99 23 34 / 0.06);
+  height: fit-content;
+}
+
+.panel-title {
+  font-size: 1.8rem;
+  color: var(--maroon);
+}
+
+.panel-sub {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  margin-top: var(--space-1);
+}
+
+/* ---------- Donut ---------- */
+.donut {
+  position: relative;
+  width: min(100%, 22rem);
+  aspect-ratio: 1;
+  margin: var(--space-4) auto 0;
+}
+
+.donut svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.donut-track {
+  opacity: 0.22;
+}
+
+.donut-fill {
+  transition: stroke-dasharray 0.35s ease;
+}
+
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.donut-percent {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.donut-label {
+  margin-top: var(--space-1);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+/* ---------- Summary list with bars ---------- */
+.summary-list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.summary-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
+}
+
+.dot {
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.summary-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration-color: var(--blush);
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.summary-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.summary-percent {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  grid-column: 1 / -1;
+  height: 0.5rem;
+  background: var(--track);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  width: var(--value, 0%);
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+/* ---------- Card ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background: var(--surface);
+  border-radius: var(--radius-l);
+  padding: var(--space-4);
+  box-shadow: 0 1px 2px rgb(99 23 34 / 0.06);
+  scroll-margin-top: var(--space-4);
+
+  height: 700px;
+  max-height: 700%;
+  overflow: hidden;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.card-tag {
+  display: inline-block;
+  padding: 0.125rem 0.625rem;
+  margin-bottom: var(--space-2);
+  background: var(--cream);
+  color: var(--maroon);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+.card-focus {
+  margin-top: var(--space-1);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.card-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: var(--radius-s);
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  /* Light accent colors need dark text for contrast */
+}
+
+.card-badge svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.card-badge[data-tone="light"] {
+  color: var(--ink);
+}
+
+.card-progress {
+  background: var(--cream);
+  border-radius: var(--radius-s);
+  padding: var(--space-3);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.card-progress-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: var(--ink);
+}
+
+.card-progress .bar {
+  background: var(--track);
+}
+
+/* ---------- Checklist ---------- */
+.checklist {
+  display: grid;
+  gap: var(--space-2);
+
+  max-height: 280px;
+  overflow-y: auto;
+  align-content: start;
+  padding-right: 8px;
+}
+
+.row {
+  background: var(--cream);
+  border-radius: var(--radius-s);
+}
+
+.row label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  padding: var(--space-3);
+  cursor: pointer;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.row input {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: 0;
+  accent-color: var(--maroon);
+  cursor: pointer;
+}
+
+.row input:focus-visible {
+  outline-offset: 3px;
+}
+
+.row:has(input:focus-visible) {
+  outline: 3px solid var(--forest);
+  outline-offset: 2px;
+}
+
+.row input:focus-visible {
+  outline: none;
+}
+
+.row-text {
+  overflow-wrap: anywhere;
+}
+
+.row input:checked + .row-text {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary,
+.btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-s);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-primary {
+  margin-top: auto;
+  width: 100%;
+  border: 0;
+  background: var(--maroon);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--burgundy);
+}
+
+.btn-primary svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.btn-quiet {
+  border: 1px solid var(--blush);
+  background: var(--surface);
+  color: var(--maroon);
+}
+
+.btn-quiet:hover {
+  background: var(--cream);
+}
+
+/* ---------- Edit mode ---------- */
+.card.is-editing {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.row-edit {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2);
+}
+
+.edit-input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--blush);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  resize: none;
+  overflow: hidden;
+}
+
+.btn-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: 1px solid var(--blush);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--maroon);
+  cursor: pointer;
+}
+
+.btn-icon:hover {
+  background: var(--cream);
+}
+
+.btn-icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.btn-add {
+  width: 100%;
+  border-style: dashed;
+}
+
+.btn-add svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* ---------- Peer review ---------- */
+.review-line {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.review-line svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.review-line.is-reviewed {
+  color: var(--ink);
+}
+
+.review-line.is-reviewed svg {
+  color: var(--maroon);
+}
+
+.review-edit {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.field label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.field .edit-input {
+  width: 100%;
+}
+
+.edit-hint,
+.empty-note {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+/* ---------- Edit dialog ---------- */
+.edit-dialog {
+  width: min(100% - 2rem, 42rem);
+  max-height: min(90vh, 52rem);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1rem 3rem rgb(43 26 29 / 0.25);
+}
+
+.edit-dialog::backdrop {
+  background: rgb(43 26 29 / 0.45);
+}
+
+.edit-dialog-inner {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+
+.edit-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.edit-dialog-body {
+  display: grid;
+  gap: var(--space-4);
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.edit-dialog-list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.edit-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.edit-dialog-actions .btn-add {
+  width: auto;
+}
+
+.edit-dialog-done {
+  width: auto;
+  margin-top: 0;
+}
+
+/* added by chat  */
+.card fieldset {
+  min-height: 0;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.card .checklist {
+  max-height: none;
+  overflow-y: visible;
+}
+
+.card fieldset::-webkit-scrollbar {
+  width: 6px;
+}
+
+.card fieldset::-webkit-scrollbar-thumb {
+  background: var(--blush);
+  border-radius: 10px;
+}
+
+.card fieldset::-webkit-scrollbar-track {
+  background: var(--cream);
+}

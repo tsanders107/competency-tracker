@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Competency Tracker | Tracked by Makenna</title>
+  <meta name="description" content="Makenna's competency tracker: see how far each web development competency has come, one checked-off slice at a time.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#cards-heading">Skip to competency cards</a>
+
+  <header class="site-header">
+    <div class="header-left">
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <h1>Competency Tracker</h1>
+    </div>
+    <div class="header-actions">
+      <a class="user-profile" href="user.html" aria-label="View user page for Makenna">
+        <span class="user-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <circle cx="12" cy="8" r="3.5"></circle>
+            <path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
+          </svg>
+        </span>
+        <span data-username>Makenna</span>
+      </a>
+    </div>
+  </header>
+  <nav class="site-nav" id="site-nav" aria-label="Main navigation" hidden>
+    <a href="index.html" aria-current="page">Competency tracker</a>
+    <a href="user.html">User page</a>
+  </nav>
+
+  <main class="page">
+    <section class="overview" aria-labelledby="overview-heading">
+      <div class="panel donut-panel">
+        <h2 id="overview-heading" class="panel-title">Overall progress</h2>
+        <div id="donut" class="donut"></div>
+      </div>
+
+      <nav class="panel summary-panel" aria-label="Progress by competency">
+        <ul id="summary-list" class="summary-list"></ul>
+      </nav>
+    </section>
+
+    <section aria-labelledby="cards-heading">
+      <h2 id="cards-heading" class="section-title">Competencies</h2>
+      <div id="cards" class="cards"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  </footer>
+
+  <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+  <dialog class="edit-dialog" id="edit-dialog" aria-labelledby="edit-dialog-title">
+    <div class="edit-dialog-inner">
+      <div class="edit-dialog-head">
+        <h2 class="panel-title" id="edit-dialog-title">Edit competency</h2>
+        <button type="button" class="btn-icon" id="edit-dialog-close" aria-label="Close editor">×</button>
+      </div>
+      <div class="edit-dialog-body" id="edit-dialog-body"></div>
+      <div class="edit-dialog-actions">
+        <button type="button" class="btn-quiet btn-add" id="edit-dialog-add">Add slice</button>
+        <button type="button" class="btn-primary edit-dialog-done" id="edit-dialog-done">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
